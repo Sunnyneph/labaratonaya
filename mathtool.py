@@ -46,3 +46,34 @@ except ValueError:
     print("ОШИБКА: коэффициент не является целым числом", file=sys.stderr)
     sys.exit(1)
 
+#Проверка диапазона
+if abs(a) > MAX_VALUE or abs(b) > MAX_VALUE or abs(c) > MAX_VALUE:
+    print("ОШИБКА: значение вне допустимого диапазона", file=sys.stderr)
+    sys.exit(1)
+
+# решение уравнения и рузультат
+if a == 0 and b == 0:
+    # Неизвестного нет: это не уравнение
+    print("ОШИБКА: это не уравнение, неизвестное отсутствует", file=sys.stderr)
+    sys.exit(1)
+elif a == 0:
+    # Линейное уравнение B*x + C = 0
+    print("Уравнение линейное")
+    x = -c / b
+    print(f"x = {x:.3f}")
+else:
+    # Квадратное уравнение
+    print("Уравнение квадратное")
+    d = b * b - 4 * a * c
+    print(f"D = {d}")
+# Знак дискриминанта проверяем до math.sqrt
+    if d > 0:
+        x1 = (-b + math.sqrt(d)) / (2 * a)
+        x2 = (-b - math.sqrt(d)) / (2 * a)
+        print(f"x1 = {x1:.3f}")
+        print(f"x2 = {x2:.3f}")
+    elif d == 0:
+        x = -b / (2 * a)
+        print(f"x = {x:.3f}")
+    else:
+        print("Действительных корней нет")
