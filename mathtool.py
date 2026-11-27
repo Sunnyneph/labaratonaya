@@ -28,3 +28,21 @@ if len(args) == 0 or args[0] == "--help":
 if args[0] != "solve":
     print("ОШИБКА: неизвестная команда", file=sys.stderr)
     sys.exit(1)
+
+#Получение и преобразование данных в целые числа
+try:
+    if len(args) == 1:
+        a = int(input("Введите A: "))
+        b = int(input("Введите B: "))
+        c = int(input("Введите C: "))
+    elif len(args) == 7 and args[1] == "-a" and args[3] == "-b" and args[5] == "-c":
+        a = int(args[2])
+        b = int(args[4])
+        c = int(args[6])
+    else:
+        print("ОШИБКА: неверный набор параметров или неизвестный параметр", file=sys.stderr)
+        sys.exit(1)
+except ValueError:
+    print("ОШИБКА: коэффициент не является целым числом", file=sys.stderr)
+    sys.exit(1)
+
